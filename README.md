@@ -148,14 +148,14 @@ static Action<Float> myAction() {
 }
 ```
 
-To write safe code, use `AtomicReference`s:
+To write safe code, use **for example** `AtomicReference`s (any object used to hold a value works):
 
 ```java
 static Action<Float> myAction() {
     AtomicReference<Float> myMutableVar = new AtomicReference<>(Math.clamp(from, 0, 1));
 
     return (widget, animation, easing, progress) -> {
-        myMutableVar.set(0.6f); // THIS IS NOT ALLOWED
+        myMutableVar.set(0.6f); // THIS IS ALLOWED
         // ...
     };
 }
