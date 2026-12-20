@@ -9,6 +9,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /**
  * A singleton to run {@linkplain SimpleAnimation animations} without being
  * limited by a {@linkplain net.minecraft.client.gui.widget.ClickableWidget widget} or a {@linkplain net.minecraft.client.gui.screen.Screen screen}
+ * @see #getSimple()
+ * @see #getHud()
  */
 public final class GlobalAnimatable {
     private static SimpleGlobalAnimatable simpleInstance = null;

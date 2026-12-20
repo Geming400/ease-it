@@ -12,7 +12,7 @@ import org.jetbrains.annotations.Range;
 import java.time.Duration;
 
 /**
- * Represents an animation playable by an {@link SimpleAnimatable} to render dynamic HUD elements.
+ * Represents an animation playable by an {@link SimpleAnimatable} to render animations that don't require a screen or a widget.
  * To get a {@link SimpleAnimatable} instance, use {@link GlobalAnimatable#getSimple()}
  */
 public final class SimpleAnimation<T extends Number> implements Animation<T> {
