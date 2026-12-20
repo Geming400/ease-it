@@ -1,6 +1,7 @@
 package fr.geming400.easeit.client.animation.easing;
 
 import org.apache.commons.lang3.function.TriFunction;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Range;
 
 import java.util.function.BiFunction;
@@ -117,35 +118,54 @@ public interface BaseEasing<T extends Number> {
 
     interface FullEasingFunction<T extends Number> extends EasingFunction<T> {
         /// Refer to {@linkplain #in(double, Number) this} for Javadoc
+        @NotNull
         T get(@Range(from = 0, to = 1) double x, T to);
         /// Refer to {@linkplain #in(double, Number, Number) this} for Javadoc
+        @NotNull
         T get(@Range(from = 0, to = 1) double x, T from, T to);
 
-        static <T extends Number> FullEasingFunction<T> of(Function<Double, T> normalFunc, BiFunction<Double, T, T> maxFunc, TriFunction<Double, T, T, T> minMaxFunc) {
-            return new FullEasingFunction<>() {
-                @Override
-                public T get(double x) {
-                    return normalFunc.apply(x);
-                }
+        /// Copies this {@link FullEasingFunction} but with {@link Integer} support.
+        /// The underlying easing of the returned {@link FullEasingFunction} is a {@link IntEasing}
+        @NotNull
+        FullEasingFunction<Integer> copyAsInt();
 
-                @Override
-                public T get(double x, T to) {
-                    return maxFunc.apply(x, to);
-                }
+        /// Copies this {@link FullEasingFunction} but with {@link Float} support.
+        /// The underlying easing of the returned {@link FullEasingFunction} is a {@link FloatEasing}
+        @NotNull
+        FullEasingFunction<Float> copyAsFloat();
 
-                @Override
-                public T get(double x, T from, T to) {
-                    return minMaxFunc.apply(x, from, to);
-                }
-            };
+        /// Copies this {@link FullEasingFunction} but with {@link Double} support.
+        /// The underlying easing of the returned {@link FullEasingFunction} is an {@link Easing}
+        @NotNull
+        FullEasingFunction<Double> copyAsDouble();
+
+        static <T extends Number> FullEasingFunction<T> of(
+                EasingType easingType,
+                Function<Double, T> normalFunc,
+                BiFunction<Double, T, T> maxFunc,
+                TriFunction<Double, T, T, T> minMaxFunc,
+                EasingConverter<Integer> intConverter,
+                EasingConverter<Float> floatConverter,
+                EasingConverter<Double> doubleConverter
+        ) {
+            return new FullEasingFunctionImpl<>(
+                    easingType,
+                    normalFunc, maxFunc, minMaxFunc,
+                    intConverter, floatConverter, doubleConverter
+            );
         }
 
         static <T extends Number> FullEasingFunction<T> of(BaseEasing<T> easing, EasingType easingType) {
+            // Me when I'm in a readability challenge and my opponent is a function with 7 args
             return switch (easingType) {
-                case OUT -> of(easing::out, easing::out, easing::out);
-                case IN_OUT -> of(easing::inOut, easing::inOut, easing::inOut);
-                default -> of(easing::in, easing::in, easing::in);
+                case OUT -> of(easingType, easing::out, easing::out, easing::out, easing::asIntEasing, easing::asFloatEasing, easing::asDoubleEasing);
+                case IN_OUT -> of(easingType, easing::inOut, easing::inOut, easing::inOut, easing::asIntEasing,easing::asFloatEasing, easing::asDoubleEasing);
+                default -> of(easingType, easing::in, easing::in, easing::in, easing::asIntEasing, easing::asFloatEasing, easing::asDoubleEasing);
             };
         }
+    }
+
+    interface EasingConverter<T extends Number> {
+        BaseEasing<T> convert();
     }
 }
