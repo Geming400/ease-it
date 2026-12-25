@@ -4,8 +4,8 @@ import net.minecraft.util.math.ColorHelper;
 
 import java.time.Duration;
 
-public final class Utils {
-    private Utils() {}
+public final class EaseItUtils {
+    private EaseItUtils() {}
 
     /**
      * Sets the given alpha to the argb value.

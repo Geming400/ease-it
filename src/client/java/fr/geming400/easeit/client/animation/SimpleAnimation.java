@@ -2,7 +2,7 @@ package fr.geming400.easeit.client.animation;
 
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
-import fr.geming400.easeit.client.Utils;
+import fr.geming400.easeit.client.EaseItUtils;
 import fr.geming400.easeit.client.animation.animatable.GlobalAnimatable;
 import fr.geming400.easeit.client.animation.animatable.SimpleAnimatable;
 import fr.geming400.easeit.client.animation.easing.BaseEasing;
@@ -45,7 +45,7 @@ public final class SimpleAnimation<T extends Number> implements Animation<T> {
             Duration duration,
             AnimationTickCallback<T> animationTickCallback
     ) {
-       this(easing, easingType, Utils.durationToTicks(duration), animationTickCallback);
+       this(easing, easingType, EaseItUtils.durationToTicks(duration), animationTickCallback);
     }
 
     @Override

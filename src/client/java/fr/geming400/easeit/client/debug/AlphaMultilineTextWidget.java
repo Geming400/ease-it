@@ -1,6 +1,6 @@
 package fr.geming400.easeit.client.debug;
 
-import fr.geming400.easeit.client.Utils;
+import fr.geming400.easeit.client.EaseItUtils;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.font.MultilineText;
@@ -83,7 +83,7 @@ public class AlphaMultilineTextWidget extends AbstractTextWidget {
 
         int lineHeight = 9;
         int textAlpha = ColorHelper.Argb.getAlpha(this.getTextColor());
-        int color = Utils.withFixedAlpha((int) (textAlpha * this.alpha), this.getTextColor());
+        int color = EaseItUtils.withFixedAlpha((int) (textAlpha * this.alpha), this.getTextColor());
 
         if (this.centered) {
             multilineText.drawCenterWithShadow(context, x + this.getWidth() / 2, y, lineHeight, color);

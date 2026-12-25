@@ -2,7 +2,7 @@ package fr.geming400.easeit.client.animation;
 
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
-import fr.geming400.easeit.client.Utils;
+import fr.geming400.easeit.client.EaseItUtils;
 import fr.geming400.easeit.client.animation.animatable.Animatable;
 import fr.geming400.easeit.client.animation.easing.BaseEasing;
 import fr.geming400.easeit.client.animation.easing.EasingType;
@@ -48,7 +48,7 @@ public final class WidgetAnimation<T extends Number> implements Animation<T> {
             Duration duration,
             Action<T> action
     ) {
-       this(widget, easing, easingType, Utils.durationToTicks(duration), action);
+       this(widget, easing, easingType, EaseItUtils.durationToTicks(duration), action);
     }
 
     @Override
