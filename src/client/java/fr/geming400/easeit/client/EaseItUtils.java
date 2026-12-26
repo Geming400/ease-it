@@ -10,15 +10,15 @@ public final class EaseItUtils {
     /**
      * Sets the given alpha to the argb value.
      * <p>
-     * When rendering text, if the alpha value is {@code < 0x05} then it renders
+     * When <b>rendering text</b>, if the alpha value is {@code < 0x05} then it renders
      * as it the alpha value was {@code 0xFF} instead.
      * <p>
-     * This fixes that by returning {@code 0x05} instead, so that it never
-     * becomes invisible.
+     * This fixes that by returning {@code 0x05} instead, which is close
+     * enough to being hidden. The human eye can't see the difference.
      * @see ColorHelper.Argb#withAlpha
      */
     public static int withFixedAlpha(int alpha, int argb) {
-        return alpha < 0x05 && alpha != 0
+        return alpha < 0x05
                 ? ColorHelper.Argb.withAlpha(0x05, argb)
                 : ColorHelper.Argb.withAlpha(alpha, argb);
     }

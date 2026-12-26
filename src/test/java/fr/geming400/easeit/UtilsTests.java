@@ -13,6 +13,6 @@ public class UtilsTests {
         Assertions.assertEquals(0x05FFFFFF, EaseItUtils.withFixedAlpha(0x03, 0xFFFFFFFF));
         Assertions.assertEquals(0x05FFFFFF, EaseItUtils.withFixedAlpha(0x02, 0xFFFFFFFF));
         Assertions.assertEquals(0x05FFFFFF, EaseItUtils.withFixedAlpha(0x01, 0xFFFFFFFF));
-        Assertions.assertEquals(0x00FFFFFF, EaseItUtils.withFixedAlpha(0x00, 0xFFFFFFFF));
+        Assertions.assertEquals(0x05FFFFFF, EaseItUtils.withFixedAlpha(0x00, 0xFFFFFFFF));
     }
 }
